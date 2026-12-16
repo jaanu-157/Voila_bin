@@ -1,11 +1,277 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>document</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Voilacode — Engineering partner for the AI era</title>
+<style>
+  :root{
+    --bg:#08090b; --panel:#101216; --line:#24272d;
+    --text:#f4f6ef; --muted:#9ba1a8; --lime:#c8ff4d;
+    --max:1180px; --radius:20px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;
+    line-height:1.6;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(650px circle at var(--mx,50%) var(--my,30%),
+      rgba(200,255,77,.07),transparent 70%);
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(var(--max),92%);margin:auto;position:relative;z-index:1}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+
+  /* Nav */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(8,9,11,.72);backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(255,255,255,.07);
+  }
+  .nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-size:1.25rem;font-weight:700;letter-spacing:-.04em}
+  .logo span{color:var(--lime)}
+  .nav-links{display:flex;gap:28px;font-size:.9rem;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:12px 20px;border-radius:999px;font-size:.9rem;font-weight:600;
+    background:var(--lime);color:#0a0c08;transition:transform .3s,box-shadow .3s;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(200,255,77,.18)}
+  .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+
+  /* Hero */
+  .hero{min-height:100vh;display:flex;align-items:center;padding:150px 0 70px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    color:var(--muted);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+    border:1px solid var(--line);border-radius:999px;padding:8px 14px;margin-bottom:30px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);
+    box-shadow:0 0 14px var(--lime);animation:pulse 2s infinite}
+  h1{
+    font-size:clamp(3.2rem,8.2vw,7.4rem);line-height:.94;
+    letter-spacing:-.065em;font-weight:600;max-width:1050px;
+  }
+  h1 em{font-family:Georgia,serif;font-weight:400;color:var(--lime)}
+  .hero p{max-width:620px;color:var(--muted);font-size:clamp(1rem,1.7vw,1.2rem);margin:28px 0 34px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+    margin-top:90px;padding-top:28px;border-top:1px solid var(--line);
+  }
+  .stat strong{display:block;font-size:2rem;letter-spacing:-.04em}
+  .stat span{font-size:.82rem;color:var(--muted)}
+
+  /* Sections */
+  section{padding:105px 0}
+  .section-head{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:48px}
+  .tag{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);margin-bottom:14px}
+  h2{font-size:clamp(2.3rem,5vw,4.4rem);line-height:1;letter-spacing:-.055em;font-weight:600}
+  .section-head p{max-width:440px;color:var(--muted)}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{
+    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+    border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+    transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s;
+  }
+  .card:hover{transform:translateY(-8px);border-color:#3b4149;background:rgba(255,255,255,.045)}
+  .card h3{font-size:1.2rem;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:.9rem}
+  .card .num{font-size:.72rem;color:var(--lime);letter-spacing:.1em;margin-bottom:40px}
+  .card a{display:inline-block;margin-top:24px;font-size:.8rem;color:var(--lime)}
+
+  /* Marquee */
+  .marquee{border-block:1px solid var(--line);overflow:hidden;padding:20px 0}
+  .track{display:flex;width:max-content;animation:scroll 28s linear infinite}
+  .track span{padding:0 34px;font-size:.82rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .track b{color:var(--lime);font-size:1rem}
+
+  /* Services */
+  .rows{border-top:1px solid var(--line)}
+  .row{
+    display:grid;grid-template-columns:70px 1fr 1fr;gap:24px;align-items:center;
+    padding:30px 8px;border-bottom:1px solid var(--line);
+    transition:padding .35s,background .35s;
+  }
+  .row:hover{padding-inline:22px;background:rgba(255,255,255,.025)}
+  .row small{color:var(--lime);font-size:.72rem}
+  .row h3{font-size:clamp(1.25rem,2.2vw,1.7rem);font-weight:500}
+  .row p{font-size:.88rem;color:var(--muted)}
+
+  /* CTA */
+  .cta{
+    text-align:center;padding:130px 0;
+    background:radial-gradient(circle at 50% 55%,rgba(200,255,77,.1),transparent 48%);
+    border-top:1px solid var(--line);
+  }
+  .cta h2{font-size:clamp(2.7rem,7vw,6.2rem);margin-bottom:20px}
+  .cta p{color:var(--muted);margin-bottom:30px}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.82rem}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  /* Motion */
+  .reveal{opacity:0;transform:translateY(28px);
+    transition:opacity .7s ease,transform .75s cubic-bezier(.2,.8,.2,1);
+    transition-delay:var(--d,0s)}
+  .reveal.in{opacity:1;transform:none}
+  .rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+  .rise:nth-child(2){animation-delay:.1s}
+  .rise:nth-child(3){animation-delay:.2s}
+  @keyframes rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+  @keyframes pulse{50%{opacity:.35;transform:scale(.82)}}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+  @media(max-width:850px){
+    .nav-links{display:none}
+    .cards{grid-template-columns:1fr}
+    .section-head{display:block}
+    .section-head p{margin-top:18px}
+    .stats{grid-template-columns:1fr;margin-top:55px}
+    .row{grid-template-columns:42px 1fr;gap:14px}
+    .row p{grid-column:2}
+    .hero{padding-top:130px}
+  }
+</style>
 </head>
 <body>
-    
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="logo" href="#">voila<span>code</span></a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#bloom">Bloom</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="btn" href="#contact">Start a project <span>↗</span></a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow rise"><span class="dot"></span> Software consulting studio · Hyderabad, India</div>
+    <h1 class="rise">Your engineering partner for the <em>AI era.</em></h1>
+    <p class="rise">We design and ship production applications for web, desktop, and mobile—built to work alongside your team and the AI tools shaping how software gets made.</p>
+    <div class="actions rise">
+      <a class="btn" href="#contact">Build with us <span>↗</span></a>
+      <a class="btn ghost" href="#bloom">Explore Bloom</a>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><strong>2023</strong><span>Studio founded</span></div>
+      <div class="stat"><strong>3</strong><span>Platforms from one codebase</span></div>
+      <div class="stat"><strong>100%</strong><span>Type-safe by default</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>React <b>✦</b></span><span>Node.js <b>✦</b></span><span>TypeScript <b>✦</b></span>
+    <span>Electron <b>✦</b></span><span>Capacitor <b>✦</b></span><span>AI-native <b>✦</b></span>
+    <span>React <b>✦</b></span><span>Node.js <b>✦</b></span><span>TypeScript <b>✦</b></span>
+    <span>Electron <b>✦</b></span><span>Capacitor <b>✦</b></span><span>AI-native <b>✦</b></span>
+  </div>
+</div>
+
+<section id="bloom">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="tag">Open source foundation</div>
+        <h2>We’re the team<br>behind Bloom.</h2>
+      </div>
+      <p>Bloom is our TypeScript full-stack framework for teams building with AI coding agents. Every client project starts from it, so you inherit a typed, production-ready stack from day one.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card reveal" style="--d:.05s">
+        <div class="num mono">01 / APP</div>
+        <h3>@bloomneo/appkit</h3>
+        <p>A framework-agnostic Node toolkit with typed backend modules and automatic scaling from memory to Redis to cloud.</p>
+        <a href="#">View package ↗</a>
+      </article>
+      <article class="card reveal" style="--d:.15s">
+        <div class="num mono">02 / UI</div>
+        <h3>@bloomneo/uikit</h3>
+        <p>A React component library with 45+ components, multiple OKLCH themes, and cross-platform support.</p>
+        <a href="#">View package ↗</a>
+      </article>
+      <article class="card reveal" style="--d:.25s">
+        <div class="num mono">03 / CLI</div>
+        <h3>@bloomneo/bloom</h3>
+        <p>A scaffolder that generates web, desktop, and mobile applications from a single command.</p>
+        <a href="#">View package ↗</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="tag">What we do</div>
+        <h2>From idea to<br>production.</h2>
+      </div>
+      <p>Small senior team, direct communication, and no handoff gaps. We stay involved from architecture through launch.</p>
+    </div>
+
+    <div class="rows">
+      <div class="row reveal"><small class="mono">01</small><h3>Product engineering</h3><p>Web, desktop, and mobile applications built on one maintainable codebase.</p></div>
+      <div class="row reveal"><small class="mono">02</small><h3>AI-native development</h3><p>Workflows and codebases designed for Claude Code, Cursor, and Copilot.</p></div>
+      <div class="row reveal"><small class="mono">03</small><h3>Platform architecture</h3><p>Multi-tenant SaaS, typed APIs, authentication, and cloud-ready infrastructure.</p></div>
+      <div class="row reveal"><small class="mono">04</small><h3>Team extension</h3><p>Senior engineers who plug into your existing product and delivery process.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap reveal">
+    <div class="tag">Let’s build</div>
+    <h2>Build something<br>worth shipping.</h2>
+    <p>Tell us what you’re working on. We’ll reply with a clear next step.</p>
+    <a class="btn" href="mailto:founder@voilacode.com">founder@voilacode.com <span>↗</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 Voilacode Technologies · Hyderabad, India</div>
+    <div class="mono">Designed for the AI era.</div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal: one observer for every .reveal element
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Cursor glow: two CSS variables, one listener
+  addEventListener('pointermove', e => {
+    document.body.style.setProperty('--mx', e.clientX + 'px');
+    document.body.style.setProperty('--my', e.clientY + 'px');
+  }, { passive: true });
+</script>
 </body>
 </html>
